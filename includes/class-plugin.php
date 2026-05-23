@@ -19,6 +19,12 @@ class Plugin {
         $this->register_hooks();
     }
 
+    private function __clone() {}
+
+    public function __wakeup(): never {
+        throw new \RuntimeException( 'Cannot unserialize singleton.' );
+    }
+
     private function register_hooks(): void {
         $settings = new AdminSettings();
         $settings->register();

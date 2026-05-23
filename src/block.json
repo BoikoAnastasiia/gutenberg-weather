@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wp-weather-block/weather-posts",
+  "version": "1.0.0",
+  "title": "Weather & Posts",
+  "category": "widgets",
+  "icon": "cloud",
+  "description": "Display two post cards and a live weather snippet.",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "postId1": { "type": "number", "default": 0 },
+    "postId2": { "type": "number", "default": 0 },
+    "latitude":  { "type": "number", "default": 50.45 },
+    "longitude": { "type": "number", "default": 30.52 },
+    "showLocation":    { "type": "boolean", "default": true },
+    "showTemperature": { "type": "boolean", "default": true },
+    "showFeelsLike":   { "type": "boolean", "default": true },
+    "showCondition":   { "type": "boolean", "default": true },
+    "showHumidity":    { "type": "boolean", "default": true },
+    "showPressure":    { "type": "boolean", "default": true },
+    "showWindSpeed":   { "type": "boolean", "default": true },
+    "showSunrise":     { "type": "boolean", "default": true },
+    "showSunset":      { "type": "boolean", "default": true }
+  },
+  "editorScript": "file:../build/index.js",
+  "editorStyle":  "file:../build/index.css",
+  "style":        "file:../build/style-index.css"
+}

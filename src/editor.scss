@@ -1,0 +1,16 @@
+.wp-weather-block__weather-card--editor-preview {
+    background: linear-gradient(135deg, #42a5f5 0%, #1565c0 100%);
+    opacity: 0.9;
+    pointer-events: none;
+    user-select: none;
+}
+
+.wp-weather-block__weather-meta {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+
+.wp-weather-block__post-card-image img {
+    pointer-events: none;
+}

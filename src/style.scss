@@ -1,0 +1,192 @@
+// ─── Layout ────────────────────────────────────────────────────────────────
+
+.wp-weather-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "post1 post2 weather";
+    gap: 24px;
+    align-items: start;
+    font-family: inherit;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "post1 post2"
+            "weather weather";
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "post1"
+            "post2"
+            "weather";
+    }
+}
+
+.wp-weather-block__posts {
+    display: contents;
+}
+
+.wp-weather-block__weather {
+    grid-area: weather;
+}
+
+// ─── Post Card ─────────────────────────────────────────────────────────────
+
+.wp-weather-block__post-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    &-image {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    &-image-link {
+        display: block;
+    }
+
+    &-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+    }
+
+    &-category {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #0073aa;
+    }
+
+    &-title {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                color: #0073aa;
+            }
+        }
+    }
+
+    &-excerpt {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.5;
+        margin: 0;
+        flex: 1;
+    }
+
+    &-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 12px;
+        color: #888;
+        margin-top: 8px;
+    }
+}
+
+// ─── Weather Card ──────────────────────────────────────────────────────────
+
+.wp-weather-block__weather-card {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    border-radius: 12px;
+    padding: 24px;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(26, 115, 232, 0.3);
+}
+
+.wp-weather-block__weather-location {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wp-weather-block__weather-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.wp-weather-block__weather-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.wp-weather-block__weather-temp {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.wp-weather-block__weather-condition {
+    font-size: 16px;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.wp-weather-block__weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.wp-weather-block__weather-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    dt {
+        font-size: 11px;
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    dd {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+    }
+}
+
+.wp-weather-block__error {
+    color: #c62828;
+    background: #ffebee;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+}
