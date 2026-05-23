@@ -8,7 +8,10 @@
   "autoload": {
     "psr-4": {
       "WpWeatherBlock\\": "includes/"
-    }
+    },
+    "classmap": [
+      "includes/"
+    ]
   },
   "config": {
     "optimize-autoloader": true
