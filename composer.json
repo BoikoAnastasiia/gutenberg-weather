@@ -1,0 +1,16 @@
+{
+  "name": "your-vendor/wp-weather-block",
+  "description": "Gutenberg block with post cards and weather snippet",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "WpWeatherBlock\\": "includes/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}
