@@ -36,31 +36,30 @@ class BlockRenderer {
         ?>
         <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput -- get_block_wrapper_attributes() returns pre-sanitized output ?>>
 
-            <div class="wp-weather-block__posts">
-                <?php
-                if ( $post1 ) {
-                    echo $this->render_post_card( $post1 );
-                }
-                if ( $post2 ) {
-                    echo $this->render_post_card( $post2 );
-                }
-                ?>
+            <?php if ( $post1 ) : ?>
+                <?php echo $this->render_post_card( $post1, true ); ?>
+            <?php endif; ?>
+
+            <div class="wp-weather-block__sidebar">
+                <?php if ( $post2 ) : ?>
+                    <?php echo $this->render_post_card( $post2, false ); ?>
+                <?php endif; ?>
+
+                <div class="wp-weather-block__weather">
+                    <?php if ( is_wp_error( $weather_data ) ) : ?>
+                        <p class="wp-weather-block__error"><?php echo esc_html( $weather_data->get_error_message() ); ?></p>
+                    <?php else : ?>
+                        <?php echo $this->render_weather_snippet( $weather_data, $attributes ); ?>
+                    <?php endif; ?>
+                </div>
             </div>
-            <div class="wp-weather-block__weather">
-                <?php
-                if ( is_wp_error( $weather_data ) ) {
-                    echo '<p class="wp-weather-block__error">' . esc_html( $weather_data->get_error_message() ) . '</p>';
-                } else {
-                    echo $this->render_weather_snippet( $weather_data, $attributes );
-                }
-                ?>
-            </div>
+
         </div>
         <?php
         return ob_get_clean();
     }
 
-    private function render_post_card( \WP_Post $post ): string {
+    private function render_post_card( \WP_Post $post, bool $featured = false ): string {
         $thumbnail_id  = get_post_thumbnail_id( $post->ID );
         $thumbnail_url = $thumbnail_id
             ? esc_url( wp_get_attachment_image_url( $thumbnail_id, 'medium_large' ) )
@@ -78,9 +77,11 @@ class BlockRenderer {
             $category = esc_html( $categories[0]->name );
         }
 
+        $card_class = 'wp-weather-block__post-card' . ( $featured ? ' wp-weather-block__post-card--featured' : '' );
+
         ob_start();
         ?>
-        <article class="wp-weather-block__post-card">
+        <article class="<?php echo esc_attr( $card_class ); ?>">
             <?php if ( $thumbnail_url ) : ?>
             <a href="<?php echo $permalink; ?>" class="wp-weather-block__post-card-image-link" tabindex="-1" aria-hidden="true">
                 <div class="wp-weather-block__post-card-image">

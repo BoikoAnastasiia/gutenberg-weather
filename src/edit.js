@@ -69,45 +69,44 @@ export default function Edit( { attributes, setAttributes } ) {
             </InspectorControls>
 
             <div { ...blockProps }>
-                <div className="wp-weather-block__posts">
-                    { ( ! postId1 && ! postId2 ) ? (
-                        <Placeholder
-                            icon="admin-post"
-                            label={ __( 'Weather & Posts Block', 'wp-weather-block' ) }
-                            instructions={ __( 'Select two posts and set a location in the block settings panel.', 'wp-weather-block' ) }
-                        />
-                    ) : (
-                        <>
-                            { postId1 && (
-                                post1
-                                    ? <EditorPostCard post={ post1 } />
-                                    : <Spinner />
-                            ) }
+                { ( ! postId1 && ! postId2 ) ? (
+                    <Placeholder
+                        icon="admin-post"
+                        label={ __( 'Weather & Posts Block', 'wp-weather-block' ) }
+                        instructions={ __( 'Select two posts and set a location in the block settings panel.', 'wp-weather-block' ) }
+                    />
+                ) : (
+                    <>
+                        { postId1 && (
+                            post1
+                                ? <EditorPostCard post={ post1 } featured={ true } />
+                                : <Spinner />
+                        ) }
+                        <div className="wp-weather-block__sidebar">
                             { postId2 && (
                                 post2
-                                    ? <EditorPostCard post={ post2 } />
+                                    ? <EditorPostCard post={ post2 } featured={ false } />
                                     : <Spinner />
                             ) }
-                        </>
-                    ) }
-                </div>
-
-                <div className="wp-weather-block__weather">
-                    <div className="wp-weather-block__weather-card wp-weather-block__weather-card--editor-preview">
-                        <div className="wp-weather-block__weather-location">
-                            📍 { __( 'Weather preview — saved on frontend', 'wp-weather-block' ) }
+                            <div className="wp-weather-block__weather">
+                                <div className="wp-weather-block__weather-card wp-weather-block__weather-card--editor-preview">
+                                    <div className="wp-weather-block__weather-location">
+                                        📍 { __( 'Weather preview — saved on frontend', 'wp-weather-block' ) }
+                                    </div>
+                                    <div className="wp-weather-block__weather-meta">
+                                        { __( 'Lat:', 'wp-weather-block' ) } { latitude } / { __( 'Lon:', 'wp-weather-block' ) } { longitude }
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="wp-weather-block__weather-meta">
-                            { __( 'Lat:', 'wp-weather-block' ) } { latitude } / { __( 'Lon:', 'wp-weather-block' ) } { longitude }
-                        </div>
-                    </div>
-                </div>
+                    </>
+                ) }
             </div>
         </>
     );
 }
 
-function EditorPostCard( { post } ) {
+function EditorPostCard( { post, featured = false } ) {
     const title = post.title?.rendered || __( '(no title)', 'wp-weather-block' );
     const excerpt = post.excerpt?.rendered
         ? post.excerpt.rendered.replace( /<[^>]+>/g, '' ).trim().slice( 0, 120 )
@@ -115,7 +114,7 @@ function EditorPostCard( { post } ) {
     const imgSrc = post?._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
 
     return (
-        <article className="wp-weather-block__post-card">
+        <article className={ `wp-weather-block__post-card${ featured ? ' wp-weather-block__post-card--featured' : '' }` }>
             { imgSrc && (
                 <div className="wp-weather-block__post-card-image">
                     <img src={ imgSrc } alt={ title } loading="lazy" />
